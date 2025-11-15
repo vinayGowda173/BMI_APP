@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI APP</title>
+    <style>
+        body{
+            text-align: center;
+           background-color:rgb(105, 104, 112);
+            color: white;
+        }
+        .main{
+            margin:0% 20% 0% 20%;
+            padding: 40px;
+            border-radius: 30px;
+            background-color: #3fc5c7 ;
+        }
+        #name,#height,#weight{
+           
+            color: black ;
+            border-radius: 50px;
+            height: 30px;
+            width: 50%;
+            font-weight: bold;
+            font-size: large;
+        }
+        button{
+            background-color: #7aa54a ;
+            height: 40px;
+            width: 40%;
+            border-radius: 50px;
+        }
+        #result{
+            width: 30%;
+            height: 30px;
+            font-weight: bolder;
+            font-size: larger;
+            border-radius: 10px;
+        }
+
+        /* #name:hover{
+            background-color:#904453 ;
+        }
+       #weight:hover{
+            background-color:rgb(43, 39, 39);
+        }
+        #height:hover{
+            background-color:rgb(43, 39, 39);
+        } */
+        #calculate:hover{
+            font-size: larger;
+            background-color: blanchedalmond;
+        }
+         @media (max-width: 600px) {
+      h1 {
+        font-size: 20px;
+      }
+
+      .main {
+        width: 90%;
+        padding: 20px;
+        margin: 0;
+        margin-top: 20%;
+      }
+
+      input[type="text"],
+      #result {
+        width: 90%;
+        font-size: 15px;
+      }
+
+      button {
+        width: 80%;
+        font-size: 15px;
+      }
+
+      h2 {
+        font-size: 14px;
+        margin: 10px;
+      }
+      #name,#height,#weight{
+        width:70%;
+      }
+    }
+    </style>
+</head>
+<body>
+    <h1>BODY MASS INDEX CALCULATOR</h1>
+    <div class="main">
+        <div id="ele">
+        <label for="name">NAME: </label><input type="text"  id="name" placeholder="enter the name"><br><br>
+        <label for="height">HEIGHT: </label><input type="text" id="height" placeholder="enter the height in feet"><br><br>
+        <label for="weight">WEIGHT: </label><input type="text" id="weight" placeholder="enter the weight in KG">
+        </div>
+    <br>
+    <button id="calculate">CALCULATE</button><br><br>
+    <label for="result">THE BODY MASS INDEX IS :</label><input type="text" id="result">
+    </div>
+    <h2>NOTE:Healthy BMI range: 18.2 - 25.6 kg/m2</h2><br>
+    <script>
+        h=document.getElementById('height');
+        w=document.getElementById('weight');
+        cal=document.getElementById('calculate');
+        cal.addEventListener('click',cal1);
+        r=document.getElementById('result')
+        n=document.getElementById('name');
+        head=document.querySelector('h2');
+
+        function cal1() {
+             let hei=Number(h.value);
+             let wei=Number(w.value);
+             wei=wei*2.20462;
+             hei=hei*12;
+             let res=((wei/(hei*hei))*703);
+              res = res.toFixed(3);
+            r.value=res;
+             if(r.value==="NaN"){
+              r.style.backgroundColor="red"
+         }
+            if(res<18.5){
+            head.innerHTML=`Dear ${n.value} you are UNDERWEIGHTED and you have health risks of Increased susceptibility to infections,
+            Higher risk of osteoporosis or fractures
+            Low energy levels,Fertility Problems`;
+            head.style.backgroundColor='yellow';
+            head.style.color='black';
+            }
+            else if(res>18.5 && res<25.7){
+            head.innerHTML=`Dear ${n.value} you are HEALTHY and Optimal weight supports joint health and physical activity, 
+        Positive body image and reduced stress about weight-related issues, Balanced weight supports better overall vitality and stamina`;
+        head.style.backgroundColor='green';
+             }
+             else if(res>25.6 && res<30){
+            head.innerHTML=`Dear ${n.value} you are OVERWEIGHT.  and  Heart disease, type 2 diabetes, and hypertension,
+            Higher risk of sleep apnea and snoring, Carrying extra weight can reduce energy levels,If not managed, this range may progress to obesity` 
+             head.style.backgroundColor='orange';
+             head.style.color='black';
+             }
+            else if(res>30){
+                 head.innerHTML=`Dear ${n.value} you are OBESED and you are in  Increased risk of heart disease, stroke, and high blood pressure,
+                  Osteoarthritis due to extra pressure on joints,Hormonal imbalances and infertility,Increased risk of cancers such as colon, breast, and endometrial`
+                  head.style.backgroundColor='red';
+             }
+             
+            }
+    </script>
+    
+</body>
+</html>
